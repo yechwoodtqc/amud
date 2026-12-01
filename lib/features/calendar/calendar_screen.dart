@@ -145,10 +145,10 @@ class CalendarView extends ConsumerWidget {
                   autofocus: isSel,
                   borderRadius: BorderRadius.circular(8),
                   onTap: () {
-                    Focus.of(cellContext).requestFocus();
+                    Focus.of(inkContext).requestFocus();
                     ref.read(_selectedProvider.notifier).state = pd;
                   },
-                  child: Container(
+                  child: Builder(builder: (inkContext) => Container(
                     margin: const EdgeInsets.all(1),
                     decoration: BoxDecoration(
                       color: isSel ? theme.colorScheme.primaryContainer : (chag ? colors.todayFill : null),
@@ -165,7 +165,7 @@ class CalendarView extends ConsumerWidget {
                       if (holiday) Container(width: 5, height: 5, decoration: BoxDecoration(color: colors.todayBar, shape: BoxShape.circle)),
                     ]),
                     ),
-                  ),
+                  )),
                   )),
                 );
               }),
