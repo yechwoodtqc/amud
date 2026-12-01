@@ -166,7 +166,6 @@ class CalendarView extends ConsumerWidget {
                     ),
                   ),
                   ),
-                  ),
                 );
               }),
           ],
