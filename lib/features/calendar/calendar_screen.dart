@@ -141,10 +141,11 @@ class CalendarView extends ConsumerWidget {
                     ref.read(_selectedProvider.notifier).state = next;
                     return KeyEventResult.handled;
                   },
-                  child: InkWell(
+                  child: Builder(builder: (cellContext) => InkWell(
                   autofocus: isSel,
                   borderRadius: BorderRadius.circular(8),
                   onTap: () {
+                    Focus.of(cellContext).requestFocus();
                     ref.read(_selectedProvider.notifier).state = pd;
                   },
                   child: Container(
@@ -165,7 +166,7 @@ class CalendarView extends ConsumerWidget {
                     ]),
                     ),
                   ),
-                  ),
+                  )),
                 );
               }),
           ],
