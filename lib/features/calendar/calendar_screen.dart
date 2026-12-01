@@ -141,12 +141,10 @@ class CalendarView extends ConsumerWidget {
                     ref.read(_selectedProvider.notifier).state = next;
                     return KeyEventResult.handled;
                   },
+                  child: InkWell(
                   autofocus: isSel,
-                  child: Builder(builder: (focusContext) => InkWell(
-                  autofocus: false,
                   borderRadius: BorderRadius.circular(8),
                   onTap: () {
-                    Focus.of(focusContext).requestFocus();
                     ref.read(_selectedProvider.notifier).state = pd;
                   },
                   child: Container(
