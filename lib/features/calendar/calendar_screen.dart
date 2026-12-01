@@ -141,14 +141,13 @@ class CalendarView extends ConsumerWidget {
                     ref.read(_selectedProvider.notifier).state = next;
                     return KeyEventResult.handled;
                   },
-                  child: Builder(builder: (cellContext) => InkWell(
-                  autofocus: isSel,
-                  borderRadius: BorderRadius.circular(8),
+                  child: Builder(builder: (cellContext) => GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () {
-                    Focus.of(inkContext).requestFocus();
+                    Focus.of(cellContext).requestFocus();
                     ref.read(_selectedProvider.notifier).state = pd;
                   },
-                  child: Builder(builder: (inkContext) => Container(
+                  child: Container(
                     margin: const EdgeInsets.all(1),
                     decoration: BoxDecoration(
                       color: isSel ? theme.colorScheme.primaryContainer : (chag ? colors.todayFill : null),
@@ -165,7 +164,8 @@ class CalendarView extends ConsumerWidget {
                       if (holiday) Container(width: 5, height: 5, decoration: BoxDecoration(color: colors.todayBar, shape: BoxShape.circle)),
                     ]),
                     ),
-                  )),
+                  ),
+                  ),
                   )),
                 );
               }),
